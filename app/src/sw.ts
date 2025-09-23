@@ -11,7 +11,6 @@ precacheAndRoute(self.__WB_MANIFEST);
 // @ts-expect-error: skipWaiting is available in service worker context
 self.skipWaiting();
 
-//cache images
 const imageRoute = new Route(
   ({ request, sameOrigin }) => {
     return sameOrigin && request.destination === "image";
@@ -23,7 +22,6 @@ const imageRoute = new Route(
 
 registerRoute(imageRoute);
 
-// cache api calls
 const fetchProductsRoute = new Route(
   ({ request }) => {
     return request.url === "http://10.0.2.2:8000/product";
@@ -35,8 +33,6 @@ const fetchProductsRoute = new Route(
 
 registerRoute(fetchProductsRoute);
 
-// cache navigation
-
 const navigationRoute = new NavigationRoute(
   new NetworkFirst({
     cacheName: "naviagtion",
@@ -46,7 +42,6 @@ const navigationRoute = new NavigationRoute(
 
 registerRoute(navigationRoute);
 
-//background sync
 const bgSyncPlugin = new BackgroundSyncPlugin("backgroundSyncQueue", {
   maxRetentionTime: 24 * 60,
 });

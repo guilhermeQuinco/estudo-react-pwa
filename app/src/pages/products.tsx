@@ -33,6 +33,7 @@ const Products = () => {
               height: "40px",
               borderRadius: "50px",
               fontSize: "24px",
+              color: "#fff",
             }}
           >
             +
@@ -72,7 +73,7 @@ const Products = () => {
             >
               <span>{item.meter}M</span>
 
-              <Link to={`/edit/${item.id}`}>
+              <Link to={`/edit/${item.id}`} style={{ textDecoration: "none" }}>
                 <button
                   style={{
                     border: "1px solid rgba(255, 123, 15, 1)",
