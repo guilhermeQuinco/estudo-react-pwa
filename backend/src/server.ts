@@ -51,26 +51,41 @@ app.post(
   }
 );
 
-// app.patch("/task/edit/:id", async (req: Request, res: Response) => {
-//   const id = req.params.id;
-//   const completed = req.body.completed;
-//   if (completed === undefined) {
-//     return res
-//       .status(400)
-//       .send({ error: "Request payload is not valid. Completed is required." });
-//   }
+app.get("/product/:id", async (req: Request, res: Response) => {
+  const id = req.params.id;
 
-//   const result = await prisma.product.update({
-//     where: {
-//       id: +id,
-//     },
-//     data: {
-//       completed,
-//     },
-//   });
+  const tasks = await prisma.product.findUnique({
+    where: {
+      id: Number(id),
+    },
+  });
+  res.json(tasks);
+});
 
-//   return res.send(result);
-// });
+app.put("/product/edit/:id", async (req: Request, res: Response) => {
+  const id = req.params.id;
+  const data = req.body;
+
+  console.log(data);
+
+  if (data === undefined) {
+    return res
+      .status(400)
+      .send({ error: "Request payload is not valid. Completed is required." });
+  }
+
+  const result = await prisma.product.update({
+    where: {
+      id: +id,
+    },
+    data: {
+      meter: +data.meter,
+      name: data.name,
+    },
+  });
+
+  return res.send(result);
+});
 
 app.listen(port, "0.0.0.0", () => {
   console.log(`API Service is running on http://localhost:${port}`);

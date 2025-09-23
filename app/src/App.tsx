@@ -3,6 +3,7 @@ import * as React from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Products from "./pages/products";
 import CreateProduct from "./pages/create-product";
+import EditProduct from "./pages/edit-product";
 
 export default function App() {
   return (
@@ -34,6 +35,7 @@ const Content = () => {
       <Routes location={displayLocation}>
         <Route path="/" element={<Products />} />
         <Route path="/create" element={<CreateProduct />} />
+        <Route path="/edit/:id" element={<EditProduct />} />
       </Routes>
     </div>
   );

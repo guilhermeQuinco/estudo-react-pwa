@@ -72,22 +72,24 @@ const Products = () => {
             >
               <span>{item.meter}M</span>
 
-              <button
-                style={{
-                  border: "1px solid rgba(255, 123, 15, 1)",
-                  background: "transparent",
-                  color: "rgba(255, 123, 15, 1)",
-                  borderRadius: "6px",
-                  padding: "10px 32px",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  textTransform: "uppercase",
-                  fontWeight: "bold",
-                }}
-              >
-                Editar <Edit size={15} />
-              </button>
+              <Link to={`/edit/${item.id}`}>
+                <button
+                  style={{
+                    border: "1px solid rgba(255, 123, 15, 1)",
+                    background: "transparent",
+                    color: "rgba(255, 123, 15, 1)",
+                    borderRadius: "6px",
+                    padding: "10px 32px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    textTransform: "uppercase",
+                    fontWeight: "bold",
+                  }}
+                >
+                  Editar <Edit size={15} />
+                </button>
+              </Link>
             </div>
           </div>
         ))}

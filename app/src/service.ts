@@ -1,7 +1,7 @@
 import Axios from "axios";
 
 const axios = Axios.create({
-  baseURL: "http://localhost:8000",
+  baseURL: import.meta.env.VITE_API_URL,
 });
 
 export const fetchProducts = async () => {
@@ -14,7 +14,10 @@ export const fetchProducts = async () => {
   }
 };
 
-export const createTask = async (payload: { name: string; meter: number }) => {
+export const createProduct = async (payload: {
+  name: string;
+  meter: number;
+}) => {
   try {
     const response = await axios.post("/product/create", payload);
     return response.data;
@@ -24,14 +27,15 @@ export const createTask = async (payload: { name: string; meter: number }) => {
   }
 };
 
-export const editTask = async (id: number, completed: boolean) => {
+export const editProduct = async (
+  id: number,
+  data: { name: string; meter: number }
+) => {
   try {
-    const response = await axios.patch("/task/edit/" + id, {
-      completed,
-    });
+    const response = await axios.put(`/product/edit/${id}`, data);
     return response.data;
   } catch (error) {
-    console.log("Error service/editTask: ", error);
+    console.log("Error service/editProduct: ", error);
     throw error;
   }
 };

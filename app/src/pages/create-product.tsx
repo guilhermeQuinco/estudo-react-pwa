@@ -1,12 +1,29 @@
 import { Container } from "@mui/material";
 import { ChevronLeft } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { createTask } from "../service";
+import { createProduct } from "../service";
+import Webcam from "react-webcam";
 
 const CreateProduct = () => {
   const [productName, setProductName] = useState("");
   const [meter, setMeter] = useState<number>();
+  const webcamRef = useRef<Webcam>(null);
+  const [imgSrc, setImgSrc] = useState<string | null>(null);
+  const [showCamera, setShowCamera] = useState(false);
+
+  const videoConstraints = {
+    width: 720,
+    height: 1280,
+    facingMode: "environment", // Use "user" for the front camera
+  };
+
+  const capture = useCallback(() => {
+    if (webcamRef.current) {
+      const imageSrc = webcamRef.current.getScreenshot();
+      setImgSrc(imageSrc);
+    }
+  }, [webcamRef, setImgSrc]);
 
   const handleProduct = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,7 +34,7 @@ const CreateProduct = () => {
     };
 
     try {
-      await createTask(data);
+      await createProduct(data);
       setProductName("");
       setMeter(undefined);
 
@@ -120,6 +137,107 @@ const CreateProduct = () => {
             }}
           />
         </div>
+
+        {!imgSrc && (
+          <>
+            {!webcamRef.current && (
+              <button
+                type="button"
+                onClick={() => setShowCamera(true)}
+                style={{
+                  background: "#ff7b0f",
+                  color: "#fff",
+                  border: "none",
+                  borderRadius: "8px",
+                  padding: "12px 24px",
+                  fontWeight: 600,
+                  fontSize: "16px",
+                  cursor: "pointer",
+                  marginBottom: "16px",
+                }}
+              >
+                Ativar câmera
+              </button>
+            )}
+            {showCamera && (
+              <div
+                style={{
+                  position: "fixed",
+                  top: 0,
+                  left: 0,
+                  width: "100vw",
+                  height: "100vh",
+                  background: "rgba(0,0,0,0.95)",
+                  zIndex: 9999,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexDirection: "column",
+                }}
+              >
+                <Webcam
+                  audio={false}
+                  ref={webcamRef}
+                  screenshotFormat="image/jpeg"
+                  videoConstraints={videoConstraints}
+                  style={{
+                    width: "100vw",
+                    height: "100vh",
+                    objectFit: "cover",
+                  }}
+                />
+                <button
+                  onClick={capture}
+                  type="button"
+                  style={{
+                    position: "absolute",
+                    bottom: "32px",
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    background: "#ff7b0f",
+                    color: "#fff",
+                    border: "none",
+                    borderRadius: "999px",
+                    padding: "16px 32px",
+                    fontWeight: 600,
+                    fontSize: "18px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Capturar foto
+                </button>
+                <button
+                  onClick={() => setShowCamera(false)}
+                  type="button"
+                  style={{
+                    position: "absolute",
+                    top: "32px",
+                    right: "32px",
+                    background: "#fff",
+                    color: "#ff7b0f",
+                    border: "none",
+                    borderRadius: "999px",
+                    padding: "8px 16px",
+                    fontWeight: 600,
+                    fontSize: "16px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Fechar
+                </button>
+              </div>
+            )}
+          </>
+        )}
+        <button onClick={capture} type="button">
+          Capture photo
+        </button>
+        {imgSrc && (
+          <div>
+            <h2>Captured Image:</h2>
+            <img src={imgSrc} alt="Captured" />
+          </div>
+        )}
 
         <div style={{ display: "flex", justifyContent: "center" }}>
           <button
